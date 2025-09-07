@@ -1,0 +1,57 @@
+/* container hero (relative để iframe absolute nằm phía sau) */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 64vh; /* điều chỉnh theo thiết kế */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg); /* fallback color */
+}
+
+/* video wrapper: phủ toàn bộ vùng hero */
+.hero-video-wrap {
+  position: absolute;
+  inset: 0;               /* top:0; right:0; bottom:0; left:0 */
+  overflow: hidden;
+  z-index: 0;             /* dưới nội dung overlay */
+  pointer-events: none;   /* không nhận pointer -> không hiện controls khi hover */
+}
+
+/* iframe: canh giữa và cover */
+.hero-video-iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  pointer-events: none;   /* đảm bảo overlay vẫn nhận click */
+  border: 0;
+  filter: contrast(.95) saturate(.96) brightness(.85); /* tuỳ chỉnh hiển thị */
+}
+
+/* poster tồn tại nếu video ko load */
+.hero-poster { position:absolute; inset:0; z-index: -1; background-size:cover; background-position:center; }
+
+/* overlay content đặt trên video */
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  text-align:center;
+  padding: 40px 20px;
+  color: var(--text);
+}
+
+/* ví dụ button styling */
+.btn { display:inline-block; padding:.8rem 1.4rem; border-radius:999px; text-decoration:none; font-weight:700; }
+.btn.primary { background:var(--accent); color:#fff; box-shadow:0 10px 30px rgba(177,18,38,.18); }
+.btn.ghost { background:rgba(255,255,255,.03); color:var(--text); border:1px solid rgba(255,255,255,.03); }
+
+/* responsive nhỏ: giảm chiều cao hero */
+@media (max-width: 980px){
+  .hero { min-height:48vh; }
+  .hero-title { font-size: clamp(28px, 6vw, 48px); }
+}

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Liên hệ — Scuderia Nova</title>
+
+<style>
+  * { transition: background-color .22s ease, color .18s ease, transform .18s ease, box-shadow .22s ease; }
+
+/* Card lift */
+.card {
+  will-change: transform, box-shadow;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 6px 20px rgba(177,18,38,0.07);
+}
+
+/* Buttons: subtle scale + glow on hover */
+.btn {
+  transition: transform .16s cubic-bezier(.2,.9,.2,1), box-shadow .18s ease;
+}
+.btn.primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 36px rgba(177,18,38,0.22), 0 4px 12px rgba(0,0,0,0.4);
+}
+.btn.ghost:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.08);
+}
+
+/* Input focus — bright red outline */
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 6px 20px rgba(177,18,38,0.12);
+  border-color: rgba(177,18,38,0.45);
+  background: rgba(255,255,255,0.025);
+}
+
+/* Info items: small icon-like accent on hover */
+.info-item {
+  position: relative;
+  padding-left: 6px;
+}
+.info-item::before{
+  content: "";
+  position:absolute;
+  left:-8px;
+  top:50%;
+  transform:translateY(-50%);
+  width:6px;height:6px;border-radius:50%;
+  background:transparent;
+  transition:background .18s ease, transform .18s ease, left .18s ease;
+}
+.info-item:hover::before{
+  left: -12px;
+  background: linear-gradient(180deg, var(--accent), #8c0f1f);
+  transform: scale(1.08);
+}
+
+/* Nav links micro hover */
+.nav a{ transition: color .15s ease, transform .15s ease; }
+.nav a:hover{ color:#fff; transform: translateY(-2px); }
+
+/* Small flourish on success message */
+.success { transform-origin:center; animation: floatIn .36s ease both; }
+@keyframes floatIn {
+  from { transform: translateY(6px) scale(.995); opacity:0; }
+  to   { transform: translateY(0) scale(1); opacity:1; }
+}
+
+/* Reduce hover effect on mobile */
+@media (hover: none) {
+  .card:hover, .btn:hover, .info-item:hover, .nav a:hover { transform: none; box-shadow: none; }
+}
+	:root{
+    --bg:#070706;
+    --card:#0f0f10;
+    --muted:#9aa4b5;
+    --accent:#b11226; /* Ferrari-like red */
+    --glass: rgba(255,255,255,0.03);
+    --radius:14px;
+    --container:1100px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; min-height:100vh; font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:#fff; -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  /* Header */
+  .site-header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;position:sticky;top:0;background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.25));backdrop-filter: blur(4px);z-index:50;border-bottom:1px solid rgba(255,255,255,0.03)}
+  .brand{display:flex;gap:12px;align-items:center;font-weight:700}
+  .brand img{width:40px;height:40px;object-fit:cover;border-radius:6px}
+  .nav{display:flex;gap:18px;align-items:center}
+  .nav a{color:var(--muted);text-decoration:none;font-weight:600}
+  .nav a:hover{color:#fff}
+
+  /* Hero small */
+  .hero-min{padding:36px 20px 10px;text-align:center}
+  .hero-min h1{margin:8px 0 0;font-size:28px;letter-spacing:2px;text-transform:uppercase}
+
+  /* Page container */
+  .container{max-width:var(--container);margin:40px auto;padding:0 20px}
+
+  /* Card */
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:var(--radius);
+    padding:28px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+
+  /* Contact layout */
+  .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:start}
+  .lead{color:var(--muted);margin:8px 0 20px}
+  .info-list{display:flex;flex-direction:column;gap:12px}
+  .info-item{display:flex;gap:12px;align-items:center;color:var(--muted)}
+  .info-item strong{min-width:90px;color:#fff}
+
+  /* form */
+  form .form-row{display:flex;gap:12px;margin-bottom:12px}
+  label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+  input[type="text"], input[type="email"], textarea{
+    width:100%; padding:12px 14px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); color:#fff; border-radius:10px;
+    font-size:14px; outline:none;
+  }
+  textarea{min-height:140px; resize:vertical}
+  .actions{display:flex;gap:12px;margin-top:14px;align-items:center}
+  .btn{display:inline-block;padding:.72rem 1.25rem;border-radius:999px;font-weight:700;text-decoration:none;cursor:pointer}
+  .btn.primary{background:var(--accent); color:white; box-shadow:0 12px 36px rgba(177,18,38,0.18); border:none}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06); color:var(--muted)}
+
+  /* small helper */
+  .muted{color:var(--muted);font-size:14px}
+  .success{background:linear-gradient(90deg,#07231a, rgba(0,0,0,0.2)); padding:12px;border-radius:8px;color:#b7ffc8;border:1px solid rgba(0,255,150,0.06); margin-top:12px}
+
+  /* footer */
+  .site-footer{margin-top:40px;padding:20px 0;color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,0.03)}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .contact-grid{grid-template-columns:1fr; }
+    .hero-min h1{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="brand">
+      <img src="images/logo.png" alt="Scuderia Nova logo" onerror="this.style.display='none'">
+      <div>Scuderia Nova</div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Models</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- small hero -->
+  <div class="hero-min container">
+    <h1>Liên hệ — Scuderia Nova</h1>
+    <p class="lead">Gửi tin cho chúng tôi nếu bạn muốn biết thêm về trải nghiệm đua & dịch vụ. Chúng tôi sẽ phản hồi trong vòng 24 giờ.</p>
+  </div>
+
+  <main class="container">
+    <div class="card contact-grid">
+      <!-- left: info / brand -->
+      <div>
+        <h2 style="margin-top:0; margin-bottom:6px">Nói chuyện với chúng tôi</h2>
+        <p class="muted">Chúng tôi hỗ trợ tư vấn trải nghiệm, đặt lịch và hợp tác thương mại. Chọn phương thức thuận tiện nhất bên dưới.</p>
+
+        <div style="height:18px"></div>
+
+        <div class="info-list">
+          <div class="info-item"><strong>Địa chỉ</strong><span class="muted">Monaco (ví dụ)</span></div>
+          <div class="info-item"><strong>Điện thoại</strong><span class="muted">+377 00 123 456</span></div>
+          <div class="info-item"><strong>Email</strong><span class="muted">hello@scuderianova.com</span></div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <h3 style="margin-bottom:8px">Giờ làm việc</h3>
+        <div class="muted">T2–T6: 09:00 — 18:00 · T7: 10:00 — 14:00</div>
+
+        <div style="height:20px"></div>
+
+        <small class="muted">Tip: điền đầy đủ tên + email để chúng tôi hỗ trợ nhanh nhất.</small>
+      </div>
+
+      <!-- right: form -->
+      <div>
+        <form id="contactForm" class="card" novalidate>
+          <label for="name">Họ & Tên</label>
+          <input id="name" name="name" type="text" placeholder="Nguyễn Văn A" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="ten@vidu.com" required>
+
+          <label for="message">Nội dung</label>
+          <textarea id="message" name="message" placeholder="Mô tả ngắn, yêu cầu, thời gian mong muốn..." required></textarea>
+
+          <div class="actions">
+            <button class="btn primary" type="submit">Gửi</button>
+            <a class="btn ghost" href="index.html">Quay lại</a>
+          </div>
+
+          <div id="formMsg" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      © <span id="year"></span> Scuderia Nova — All rights reserved
+    </footer>
+  </main>
+
+<script>
+  // small JS: show success message, no backend
+  document.addEventListener('DOMContentLoaded', function(){
+    var y = new Date().getFullYear();
+    var yEl = document.getElementById('year'); if(yEl) yEl.textContent = y;
+
+    var form = document.getElementById('contactForm');
+    var out = document.getElementById('formMsg');
+    if(!form) return;
+
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var name = (document.getElementById('name')||{}).value || '';
+      var email = (document.getElementById('email')||{}).value || '';
+      var message = (document.getElementById('message')||{}).value || '';
+
+      if(!name.trim() || !email.trim() || !message.trim()){
+        out.innerHTML = '<div class="muted">Vui lòng điền đầy đủ thông tin.</div>';
+        return;
+      }
+
+      // fake send
+      out.innerHTML = '<div class="success">Cảm ơn ' + (name.split(' ')[0]||'bạn') + '! Tin nhắn đã được gửi. Chúng tôi sẽ liên hệ qua ' + email + ' trong vòng 24 giờ.</div>';
+      form.reset();
+      setTimeout(function(){ out.innerHTML = ''; }, 8000);
+    });
+  });
+</script>
+
+</body>
+</html>
